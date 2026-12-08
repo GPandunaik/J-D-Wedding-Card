@@ -1,0 +1,203 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #3b1010;
+    font-family: Georgia, serif;
+    padding: 15px;
+}
+
+/* Main Container */
+
+.wedding-container {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* Invitation Card */
+
+.invitation-card {
+    background: linear-gradient(
+        135deg,
+        #fff4d6,
+        #fffaf0,
+        #f5dfb0
+    );
+
+    padding: 12px;
+    border: 5px solid #d6a64a;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #d6a64a;
+}
+
+/* Inner Border */
+
+.inner-border {
+    border: 2px solid #b8860b;
+    padding: 25px 12px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Headings */
+
+.ganesha {
+    color: #a52a2a;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.top-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #8b4513;
+}
+
+.main-title {
+    color: #9b1c1c;
+    font-size: 29px;
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+.gold-line {
+    width: 70%;
+    height: 2px;
+    background: #d6a64a;
+    margin: 18px auto;
+}
+
+.blessing {
+    color: #8b4513;
+    font-style: italic;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.intro {
+    font-size: 13px;
+    color: #654321;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+/* Bride and Groom */
+
+.small-title {
+    color: #b8860b;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+.name {
+    color: #8b0000;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.parents {
+    font-size: 12px;
+    color: #654321;
+    line-height: 1.6;
+}
+
+.weds {
+    color: #b8860b;
+    font-size: 20px;
+    margin: 18px 0;
+}
+
+/* Wedding Details */
+
+.heading {
+    color: #8b0000;
+    font-size: 20px;
+    margin: 20px 0 12px;
+}
+
+.details {
+    color: #654321;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Message */
+
+.message {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #654321;
+    margin: 20px 0;
+}
+
+.thank-you {
+    font-size: 19px;
+    color: #8b0000;
+    margin: 15px 0;
+}
+
+.family {
+    color: #8b4513;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.footer {
+    color: #b8860b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+/* Buttons */
+
+.map-btn,
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 30px;
+    margin: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.map-btn {
+    background: #8b0000;
+    color: white;
+    border: 2px solid #d6a64a;
+}
+
+.back-btn {
+    background: #d6a64a;
+    color: #4b1717;
+    border: 2px solid #8b4513;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 380px) {
+
+    .inner-border {
+        padding: 20px 8px;
+    }
+
+    .main-title {
+        font-size: 24px;
+    }
+
+    .name {
+        font-size: 26px;
+    }
+
+    .details {
+        font-size: 12px;
+    }
+}

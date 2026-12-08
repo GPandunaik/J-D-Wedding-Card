@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Save The Date | J ❤️ D</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="page5.css">
+</head>
+
+<body>
+
+<div class="invitation" id="invitationCard">
+
+    <!-- Decorative Gold Border -->
+    <div class="gold-frame"></div>
+
+    <!-- Background Floral Artwork -->
+    <div class="background-art" aria-hidden="true">
+        <svg viewBox="0 0 430 820" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="softBlush" cx="50%" cy="35%" r="60%">
+                    <stop offset="0%" stop-color="#f5dcd5" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#fffcf9" stop-opacity="0"/>
+                </radialGradient>
+
+                <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#dfbe78"/>
+                    <stop offset="50%" stop-color="#c59b48"/>
+                    <stop offset="100%" stop-color="#9c752b"/>
+                </linearGradient>
+            </defs>
+
+            <circle cx="215" cy="280" r="240" fill="url(#softBlush)"/>
+
+            <!-- Top Left Flowers -->
+            <g transform="translate(-10, -10)" opacity="0.88">
+                <path d="M10,120 Q45,65 115,35" fill="none" stroke="#8fa387" stroke-width="1.8"/>
+                <path d="M25,155 Q75,95 155,55" fill="none" stroke="#9eb096" stroke-width="1.4"/>
+
+                <ellipse cx="55" cy="72" rx="14" ry="6" transform="rotate(-35 55 72)" fill="#a8ba9f"/>
+                <ellipse cx="88" cy="52" rx="13" ry="5.5" transform="rotate(-25 88 52)" fill="#8fa387"/>
+                <ellipse cx="38" cy="108" rx="13" ry="5.5" transform="rotate(-55 38 108)" fill="#b7c7af"/>
+                <ellipse cx="118" cy="70" rx="12" ry="5" transform="rotate(-15 118 70)" fill="#a8ba9f"/>
+
+                <path d="M18,85 Q62,48 135,20" fill="none" stroke="url(#goldLeaf)" stroke-width="1.2"/>
+                <circle cx="135" cy="20" r="3" fill="url(#goldLeaf)"/>
+                <circle cx="96" cy="34" r="2.5" fill="url(#goldLeaf)"/>
+
+                <circle cx="46" cy="46" r="22" fill="#f3cfc8"/>
+                <circle cx="46" cy="46" r="14" fill="#e7b3aa"/>
+                <circle cx="46" cy="46" r="7" fill="#d9968b"/>
+                <circle cx="82" cy="28" r="15" fill="#f7dfd9"/>
+                <circle cx="82" cy="28" r="9" fill="#eabcb3"/>
+            </g>
+
+            <!-- Top Right Flowers -->
+            <g transform="translate(440, -10) scale(-1, 1)" opacity="0.88">
+                <path d="M10,120 Q45,65 115,35" fill="none" stroke="#8fa387" stroke-width="1.8"/>
+                <ellipse cx="55" cy="72" rx="14" ry="6" transform="rotate(-35 55 72)" fill="#a8ba9f"/>
+                <ellipse cx="88" cy="52" rx="13" ry="5.5" transform="rotate(-25 88 52)" fill="#8fa387"/>
+                <path d="M18,85 Q62,48 135,20" fill="none" stroke="url(#goldLeaf)" stroke-width="1.2"/>
+                <circle cx="135" cy="20" r="3" fill="url(#goldLeaf)"/>
+                <circle cx="46" cy="46" r="20" fill="#f3cfc8"/>
+                <circle cx="46" cy="46" r="12" fill="#e7b3aa"/>
+                <circle cx="46" cy="46" r="6" fill="#d9968b"/>
+            </g>
+
+            <!-- Bottom Left Flowers -->
+            <g transform="translate(-10, 830) scale(1, -1)" opacity="0.75">
+                <path d="M10,120 Q45,65 115,35" fill="none" stroke="#8fa387" stroke-width="1.6"/>
+                <ellipse cx="55" cy="72" rx="14" ry="6" transform="rotate(-35 55 72)" fill="#a8ba9f"/>
+                <circle cx="42" cy="44" r="18" fill="#f3cfc8"/>
+                <circle cx="42" cy="44" r="10" fill="#e7b3aa"/>
+            </g>
+
+            <!-- Bottom Right Flowers -->
+            <g transform="translate(440, 830) scale(-1, -1)" opacity="0.75">
+                <path d="M10,120 Q45,65 115,35" fill="none" stroke="#8fa387" stroke-width="1.6"/>
+                <ellipse cx="55" cy="72" rx="14" ry="6" transform="rotate(-35 55 72)" fill="#a8ba9f"/>
+                <circle cx="42" cy="44" r="18" fill="#f3cfc8"/>
+                <circle cx="42" cy="44" r="10" fill="#e7b3aa"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Optional Background Image -->
+    <img src="save_the_date_reference.png"
+         class="hidden"
+         onerror="this.style.display='none'"
+         alt="Save the Date">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Toast Message -->
+    <div id="toastMsg" class="toast-msg">
+        ✨ Date Revealed! Save 20th july 2027
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 text-center mt-5 px-3">
+
+        <p class="text-[11px] uppercase tracking-[0.28em] text-[#9b752b] font-semibold mb-1">
+            Together With Their Families
+        </p>
+
+        <h2 class="font-script text-5xl sm:text-[3.4rem] text-[#5c3e35] leading-tight drop-shadow-sm">
+            Save the Date
+        </h2>
+
+        <div class="flex items-center justify-center gap-3 my-2">
+            <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#c59b48]"></span>
+
+            <span class="font-serif-wedding italic text-2xl sm:text-3xl font-semibold tracking-wider text-[#7c5822]">
+                J <span class="text-[#d48c84] text-xl mx-0.5">❤️</span> D
+            </span>
+
+            <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#c59b48]"></span>
+        </div>
+
+        <p class="font-serif-wedding italic text-base sm:text-lg text-[#6d534b]">
+            Are tying the knot! Scratch the hearts to reveal our special day
+        </p>
+    </header>
+
+    <!-- Scratch Hearts -->
+    <main class="relative z-10 flex flex-col items-center w-full my-auto">
+
+        <div class="hearts-stage">
+
+            <!-- Day Heart -->
+            <div class="heart-slot" id="daySlot">
+
+                <div class="date-value day-value">
+                    <span class="num">20</span>
+                    <span class="date-sub">Day</span>
+                </div>
+
+                <canvas id="dayScratch"
+                        class="scratch day-scratch"
+                        width="152"
+                        height="144">
+                </canvas>
+
+            </div>
+
+            <!-- Month Heart -->
+            <div class="heart-slot" id="monthSlot">
+
+                <div class="date-value month-value">
+                    <span class="txt">july</span>
+                    <span class="date-sub">2027</span>
+                </div>
+
+                <canvas id="monthScratch"
+                        class="scratch month-scratch"
+                        width="152"
+                        height="144">
+                </canvas>
+
+            </div>
+
+        </div>
+
+        <!-- Hint -->
+        <p id="scratchHint" class="text-[11px] uppercase tracking-[0.2em] text-[#8e6b23]/80 font-medium mt-1 mb-4">
+            ✦ Rub gold hearts with finger or mouse ✦
+        </p>
+
+        <!-- Reveal Button -->
+        <button class="reveal-button" id="revealBtn" onclick="revealDate()">
+            ✨ Reveal the Date ✨
+        </button>
+        
+        <!-- Revealed Details -->
+        <div id="revealedBanner" class="hidden text-center mt-3 px-4 animate-fade-in">
+
+            <p class="font-serif-wedding text-lg font-semibold text-[#6b4823]">
+                Tuesday, 20th July 2027 • 6:00 PM
+            </p>
+
+            <p class="text-xs text-[#7d625a] tracking-wide">
+                The Royal Orchid Palace & Gardens
+            </p>
+         <a href="page6.html" class="next-btn">TOUCH IT ❤️</a>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-area" aria-label="Invitation Navigation">
+
+        <button onclick="openMap()" id="btnMap">
+            📍<span>Map</span>
+        </button>
+
+        <button onclick="openDates()" id="btnDates">
+            📅<span>Dates</span>
+        </button>
+
+        <button onclick="toggleMusic()" id="btnMusic">
+            🎵<span>Music</span>
+        </button>
+
+        <button onclick="openMore()" id="btnMore">
+            ♥<span>More</span>
+        </button>
+
+    </nav>
+
+    <!-- Modal Drawer -->
+    <div id="modalBackdrop" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+
+        <div class="modal-sheet" id="modalSheet">
+
+            <div class="w-12 h-1.5 bg-[#d9c3b0] rounded-full mx-auto mb-4"></div>
+
+            <div id="modalBody"></div>
+            
+
+            <button onclick="closeModal()" class="mt-5 w-full py-2.5 rounded-xl border border-[#c59b48]/40 text-[#7c5822] text-xs font-semibold uppercase tracking-widest hover:bg-[#c59b48]/10 transition">
+                Close
+            </button>
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Wedding Music -->
+<audio id="weddingMusic" loop>
+    <source src="wedding-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- External JavaScript -->
+<script src="page5.js"></script>
+
+</body>
+</html>

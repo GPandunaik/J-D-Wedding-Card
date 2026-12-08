@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Invitation - J & D</title>
+
+    <link rel="stylesheet" href="page1.css">
+</head>
+
+<body>
+    <button onclick="playWeddingMusic()"
+        style="position:fixed;top:15px;right:15px;z-index:9999;padding:12px;background:#a77b3d;color:white;border:0;border-radius:10px;">
+    ♫ Play Wedding Music
+</button>
+
+    <section class="page">
+
+        <div class="envelope" id="envelope">
+
+            <!-- Before Opening Message -->
+            <div class="door-intro">
+
+                <h2 class="door-title">
+                    A Tale of Two Hearts
+                </h2>
+
+                <p class="door-description">
+                    Every love story is beautiful,<br>
+                    but ours is special...
+                </p>
+
+                <p class="door-subtitle">
+                    Today, we invite you to step into<br>
+                    a beautiful journey filled with<br>
+                    love, happiness and forever memories.
+                </p>
+
+            </div>
+
+            <!-- Initials -->
+            <div class="initials">
+                J & D
+            </div>
+
+            <!-- Invitation Text -->
+            <p class="welcome-text">
+                You and your family are<br>
+                warmly invited
+            </p>
+
+            <!-- Heart Seal -->
+            <button class="seal" onclick="openInvitation()">
+                ♥️
+            </button>
+
+            <!-- Tap Instruction -->
+            <div class="tap-text">
+                ✨ TAP THE SEAL TO OPEN ✨
+            </div>
+
+            <!-- Left Door -->
+            <div class="door left-door"></div>
+
+            <!-- Right Door -->
+            <div class="door right-door"></div>
+
+            <!-- After Opening Message -->
+            <div class="welcome-message" id="welcomeMessage">
+
+                <h1>Welcome!</h1>
+
+                <h2>💖 J & D 💖</h2>
+
+                <p>
+                    With love and happiness,<br>
+                    we invite you and your family<br>
+                    to celebrate our special day.
+                </p>
+
+                <p class="thankyou">
+                    Your presence means a lot to us!
+                </p>
+
+                <!-- Next Page Button -->
+                <a href="page2.html"
+                   class="touch-btn"
+                   onclick="openNextPage(event, 'page2.html')">
+
+                    <span class="flower">❧</span>
+                    TOUCH IT ❤️
+                    <span class="flower">❧</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="page1.js"></script>
+
+</body>
+</html>

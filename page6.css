@@ -1,0 +1,394 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #fffaf0, #f8e8d8);
+    color: #563d2d;
+    padding-bottom: 100px;
+}
+
+.gallery {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+.subtitle {
+    letter-spacing: 5px;
+    color: #b58b45;
+    font-size: 13px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 20px 0;
+    color: #75502e;
+}
+
+.divider {
+    color: #c49a50;
+    margin: 15px auto;
+}
+
+blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+/* =================================
+   CONTROLS
+================================= */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.controls button,
+.modal-buttons button {
+    background: #a77b3d;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controls button:hover,
+.modal-buttons button:hover {
+    background: #795426;
+}
+
+/* =================================
+   PHOTO CAROUSEL
+================================= */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f8f1e8;
+}
+
+#carouselTrack {
+    display: flex;
+    width: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+#carouselTrack .slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+#carouselTrack img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    object-position: center center;
+    border-radius: 12px;
+    background: #f8f1e8;
+}
+
+/* =================================
+   PREVIOUS / NEXT ARROWS
+================================= */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: #a77b3d;
+}
+
+.arrow.left {
+    left: 12px;
+}
+
+.arrow.right {
+    right: 12px;
+}
+
+/* =================================
+   CIRCULAR PAGINATION DOTS
+================================= */
+
+#paginationDots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 30px;
+    margin: 18px auto;
+}
+
+#paginationDots .dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    min-height: 12px;
+    flex: 0 0 12px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #cbd5e1;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#paginationDots .dot.active {
+    background-color: #d4af37;
+    transform: scale(1.3);
+}
+
+#paginationDots .dot:hover {
+    background-color: #b58b45;
+    transform: scale(1.2);
+}
+
+/* =================================
+   PHOTO CAPTION
+================================= */
+
+#caption {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #8b6538;
+    margin: 15px;
+}
+
+/* =================================
+   BOTTOM NAVIGATION
+================================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #fffaf0;
+    box-shadow: 0 -3px 15px rgba(0,0,0,0.1);
+    padding: 12px 5px;
+    z-index: 100;
+}
+
+.bottom-nav button {
+    background: transparent;
+    border: none;
+    color: #805b32;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* =================================
+   UPLOAD MODAL
+================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    color: #563d2d;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.modal-content input {
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* =================================
+   UPLOADED PHOTO LIST
+================================= */
+
+#photoSlotsList {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.photo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 9px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.photo-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.photo-item span {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.photo-item button {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* =================================
+   TOAST MESSAGE
+================================= */
+
+#toastMessage {
+    position: fixed;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #795426;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    text-align: center;
+}
+
+#toastMessage.show {
+    opacity: 1;
+}
+
+/* =================================
+   NEXT PAGE BUTTON
+================================= */
+
+.next-btn {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 12px 25px;
+    color: white;
+    background: #a77b3d;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .gallery {
+        padding: 25px 12px;
+    }
+
+    #carouselTrack img {
+        height: 350px;
+        object-fit: contain;
+    }
+
+    blockquote {
+        font-size: 15px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .controls button {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    #paginationDots {
+        gap: 10px;
+        margin: 15px auto;
+    }
+
+    #paginationDots .dot {
+        width: 11px;
+        height: 11px;
+        min-width: 11px;
+        min-height: 11px;
+        flex-basis: 11px;
+    }
+}

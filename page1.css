@@ -1,0 +1,439 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #500b0b;
+    color: white;
+    text-align: center;
+}
+
+/* Main Page */
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #a71919, #650909);
+}
+
+/* Envelope */
+
+.envelope {
+    width: min(90%, 420px);
+    height: 80vh;
+    height: 80svh;
+    min-height: 520px;
+    max-height: 750px;
+
+    background: linear-gradient(120deg, #c52d2d, #8d1010);
+
+    border: 3px solid #d6a64a;
+    border-radius: 15px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    box-shadow: 0 0 30px #330000;
+
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+/* Before Opening Message */
+
+.door-intro {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    z-index: 2;
+    text-align: center;
+}
+
+.door-title {
+    color: #ffdf85;
+    font-size: 28px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.door-description {
+    color: #fff0cf;
+    font-size: 19px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.door-subtitle {
+    color: #ffe5a0;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* Initials */
+
+.initials {
+    color: #f7d77b;
+    font-size: 65px;
+    font-style: italic;
+
+    position: absolute;
+    top: 48%;
+    z-index: 2;
+}
+
+/* Invitation Text */
+
+.welcome-text {
+    font-size: 20px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #fff0cf;
+
+    position: absolute;
+    bottom: 15%;
+    z-index: 2;
+}
+
+/* Heart Seal */
+
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+    border: 8px double #fff0a3;
+
+    background: radial-gradient(circle, #ffe8a0, #b88628);
+
+    color: #79200d;
+    font-size: 35px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #4d2100;
+
+    z-index: 5;
+
+    transition: transform 0.3s ease;
+}
+
+.seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.seal:active {
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+/* Tap Text */
+
+.tap-text {
+    position: absolute;
+    bottom: 25px;
+
+    color: #ffe5a0;
+    letter-spacing: 3px;
+    font-size: 13px;
+
+    z-index: 5;
+}
+
+/* Double Doors */
+
+.door {
+    position: absolute;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(135deg, #a71919, #650909);
+
+    border: 3px solid #d6a64a;
+
+    z-index: 4;
+
+    transition: transform 1.5s ease-in-out;
+
+    backface-visibility: hidden;
+}
+
+/* Left Door */
+
+.left-door {
+    left: 0;
+    transform-origin: left center;
+
+    border-right: 2px solid #f7d77b;
+}
+
+/* Right Door */
+
+.right-door {
+    right: 0;
+    transform-origin: right center;
+
+    border-left: 2px solid #f7d77b;
+}
+
+/* Door Decoration */
+
+.door::before {
+    content: "";
+    position: absolute;
+
+    inset: 15px;
+
+    border: 2px solid #d6a64a;
+    border-radius: 8px;
+}
+
+.door::after {
+    content: "✦";
+
+    position: absolute;
+    top: 48%;
+
+    color: #ffdf85;
+    font-size: 35px;
+}
+
+.left-door::after {
+    right: 15px;
+}
+
+.right-door::after {
+    left: 15px;
+}
+
+/* Opening Animation */
+
+.envelope.open .left-door {
+    transform: rotateY(-110deg);
+}
+
+.envelope.open .right-door {
+    transform: rotateY(110deg);
+}
+
+/* Hide Before Opening Content */
+
+.envelope.open .door-intro,
+.envelope.open .initials,
+.envelope.open .welcome-text,
+.envelope.open .seal,
+.envelope.open .tap-text {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+}
+
+/* Welcome Message Initially Hidden */
+
+.welcome-message {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+    padding: 25px;
+
+    background: linear-gradient(135deg, #850e19, #c52d2d);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(0.8);
+
+    transition: all 1s ease;
+
+    z-index: 3;
+}
+
+/* Show Welcome Message */
+
+.envelope.open .welcome-message {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+
+    transition-delay: 1s;
+}
+
+.welcome-message h1 {
+    color: #ffdf85;
+    font-size: 45px;
+}
+
+.welcome-message h2 {
+    color: #ffe6a6;
+    font-size: 32px;
+}
+
+.welcome-message p {
+    color: white;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.thankyou {
+    color: #ffdf85 !important;
+    font-style: italic;
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 600px) {
+
+    .page {
+        padding: 12px;
+    }
+
+    .envelope {
+        width: 95%;
+        height: 80svh;
+        min-height: 480px;
+    }
+
+    .door-title {
+        font-size: 23px;
+    }
+
+    .door-description {
+        font-size: 16px;
+    }
+
+    .door-subtitle {
+        font-size: 12px;
+    }
+
+    .initials {
+        font-size: 48px;
+    }
+
+    .welcome-text {
+        font-size: 17px;
+    }
+
+    .seal {
+        width: 90px;
+        height: 90px;
+        font-size: 28px;
+    }
+
+    .tap-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-message h1 {
+        font-size: 35px;
+    }
+
+    .welcome-message h2 {
+        font-size: 25px;
+    }
+
+    .welcome-message p {
+        font-size: 16px;
+    }
+}
+
+/* Laptop Responsive */
+
+@media screen and (min-width: 1025px) {
+
+    .envelope {
+        width: 420px;
+        height: 750px;
+    }
+
+
+.touch-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 35px;
+
+    color: #f9df9b;
+    background: linear-gradient(135deg, #800020, #3d0012);
+
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    border: 3px double #e5bd65;
+    outline: 1px solid #e5bd65;
+    outline-offset: 5px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    transition: 0.4s ease;
+}
+
+.flower {
+    color: #f5d58a;
+    font-size: 25px;
+}
+
+.touch-btn::before,
+.touch-btn::after {
+    content: "✥";
+    position: absolute;
+    color: #f5d58a;
+    font-size: 17px;
+}
+
+.touch-btn::before {
+    top: -12px;
+    left: -10px;
+}
+
+.touch-btn::after {
+    bottom: -12px;
+    right: -10px;
+}
+
+.touch-btn:hover {
+    background: linear-gradient(135deg, #d6a64a, #a87924);
+    color: #500018;
+    transform: scale(1.06);
+    box-shadow: 0 0 25px rgba(214, 166, 74, 0.7);
+}
+
+.touch-btn:hover .flower {
+    color: #500018;
+}
+

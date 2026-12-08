@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devaraj & SwathiRani Wedding Moments</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="page6.css">
+</head>
+
+<body>
+
+<main class="gallery">
+
+    <p class="subtitle">M O M E N T S</p>
+
+    <h1>
+        Jethanaik<br>
+        <div class="divider"></div>
+        Durgi bai
+    </h1>
+
+    <div class="divider">✧</div>
+
+    <blockquote>
+        “Two families unite, two hearts become one,
+        and a beautiful bond of love begins a new journey together.”
+    </blockquote>
+
+    <div class="controls">
+        <button onclick="openUploadModal()">Add / Replace Photos</button>
+        <button onclick="toggleAutoplay()" id="autoBtn">Auto-Slide: On</button>
+    </div>
+
+    <!-- Wedding Photo Gallery -->
+    <section class="carousel" id="galleryCarousel">
+
+        <div class="track" id="carouselTrack"></div>
+
+        <button class="arrow left" onclick="prevSlide()">❮</button>
+        <button class="arrow right" onclick="nextSlide()">❯</button>
+
+    </section>
+
+    <div id="paginationDots"></div>
+
+    <p id="caption"></p>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+
+    <button onclick="showToast('Venue Map: Sri Kalyana Mantapa, Karnataka')">
+        📍<br>Map
+    </button>
+
+    <button onclick="showToast('Muhurtham & Reception Dates')">
+        📅<br>Dates
+    </button>
+
+    <button onclick="toggleMusic()">
+        ♫<br>Music
+    </button>
+
+    <button onclick="openUploadModal()">
+        📷<br>Photos
+    </button>
+
+</nav>
+
+<!-- Photo Upload Modal -->
+<div id="uploadModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>Customize Couple Photos</h2>
+
+        <p>Select your wedding photos below.</p>
+
+        <input
+            type="file"
+            id="bulkPhotoInput"
+            accept="image/*"
+            multiple
+        >
+
+        <div id="photoSlotsList"></div>
+
+        <div class="modal-buttons">
+
+            <button type="button" onclick="resetPhotos()">
+                Reset Photos
+            </button>
+
+            <button type="button" onclick="closeUploadModal()">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div id="toastMessage"></div>
+
+<!-- Next Page -->
+<a href="page7.html" class="next-btn">TOUCH IT ❤️</a>
+
+<script src="page6.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Invitation</title>
+
+    <link rel="stylesheet" href="page2.css">
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+    <main id="home">
+
+        <section class="hero">
+
+    <div class="floral-frame">
+
+        <div class="invitation-panel">
+
+            <!-- Your existing invitation content -->
+
+            <p class="top-title">SHUBH VIVAH</p>
+
+            <h1 class="groom">Jethanaik</h1>
+
+            <p class="weds">weds</p>
+
+            <h1 class="bride">Durgi bai</h1>
+
+            <div class="heart">♥️</div>
+
+            <p class="location">
+                Hagaribommana Halli, KARNATAKA
+            </p>
+
+           <img src="images/Elegant Indian Wedding Portrait.png"
+     class="couple-photo">
+
+<a href="page3.html" class="touch-btn">
+    <span class="flower">❧</span>
+    TOUCH IT
+    <span class="flower">❧</span>
+</a>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- SCROLL AREA -->
+        <div class="scroll-area">
+
+            <button class="scroll-btn" onclick="scrollDown()">
+                SCROLL ⌄
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- MAP PAGE -->
+    <section id="map" class="section hidden">
+
+        <h1>Our Location</h1>
+
+        <div class="gold-line"></div>
+
+        <p>Join us at our wedding venue</p>
+
+        <p>📍 Kudathini, Karnataka</p>
+
+        <button class="action-btn" onclick="openMap()">
+            GET DIRECTIONS
+        </button>
+
+    </section>
+
+
+    <!-- DATE PAGE -->
+    <section id="dates" class="section hidden">
+
+        <h1>Wedding Dates</h1>
+
+        <div class="gold-line"></div>
+
+        <p>💍 Wedding Ceremony</p>
+
+        <p>Date: [Enter Date]</p>
+
+        <p>Time: [Enter Time]</p>
+
+        <p>Venue: Kudathini, Karnataka</p>
+
+    </section>
+
+
+    <!-- MORE PAGE -->
+    <section id="more" class="section hidden">
+
+        <h1>With Love</h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Your presence will make our celebration
+            more special.
+        </p>
+
+        <p>Thank you for your blessings!</p>
+
+         <a href="page3.html" class="touch-btn">
+    <span class="flower">❧</span>
+    TOUCH IT
+    <span class="flower">❧</span>
+</a>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item active"
+                onclick="showSection('map', this)">
+            <span>♧</span>
+            Map
+        </button>
+
+        <button class="nav-item"
+                onclick="showSection('dates', this)">
+            <span>▦</span>
+            Dates
+        </button>
+
+        <button class="nav-item"
+                onclick="toggleMusic(this)">
+            <span id="musicIcon">♫</span>
+            Music
+        </button>
+
+        <button class="nav-item"
+                onclick="showSection('more', this)">
+            <span>•••</span>
+            More
+        </button>
+
+    </nav>
+
+
+    <!-- MUSIC -->
+    <audio id="weddingSong" loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="page2.js"></script>
+
+</body>
+</html>

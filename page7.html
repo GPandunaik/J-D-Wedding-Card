@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP & Wishes - Jetha Naik & Dhurgi Bai</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+       
+:root {
+    --bg-deep: #071d15;
+    --card-bg: #10291f;
+    --gold: #d4af37;
+    --gold-light: #f8e9b0;
+    --gold-dark: #98701e;
+    --text-light: #fffaf0;
+    --text-muted: #d4cbb7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 18px 100px;
+
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(212,175,55,0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(24,120,77,0.3),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at center,
+            #173c2b 0%,
+            #0b2419 50%,
+            #04120d 100%
+        );
+
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Decorative background glow */
+
+body::before,
+body::after {
+    content: "✦";
+    position: fixed;
+    color: rgba(226,190,91,0.22);
+    font-size: 150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    top: 5%;
+    left: -35px;
+    transform: rotate(-25deg);
+}
+
+body::after {
+    bottom: 8%;
+    right: -35px;
+    transform: rotate(25deg);
+}
+
+/* Main Card */
+
+.container-card {
+    width: 100%;
+    max-width: 520px;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 38px 25px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,54,40,0.97),
+            rgba(8,28,19,0.98)
+        );
+
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.65),
+        0 0 25px rgba(212,175,55,0.12),
+        inset 0 0 30px rgba(212,175,55,0.04);
+}
+
+/* Inner decorative border */
+
+.container-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 15px;
+
+    pointer-events: none;
+}
+
+.container-card::after {
+    content: "❀";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+
+    color: rgba(212,175,55,0.35);
+    font-size: 32px;
+
+    pointer-events: none;
+}
+
+/* Heading */
+
+.subtitle-top {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+
+    color: var(--gold-light);
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 2px 10px rgba(212,175,55,0.25);
+}
+
+/* Gold Divider */
+
+.gold-divider {
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #f8e9b0,
+        #d4af37,
+        transparent
+    );
+
+    margin: 18px auto;
+}
+
+/* Form */
+
+.rsvp-form {
+    text-align: left;
+    margin: 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+
+    color: var(--gold-light);
+
+    display: block;
+    margin-bottom: 7px;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+
+    background: rgba(3,15,10,0.65);
+
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 10px;
+
+    padding: 13px;
+
+    color: white;
+    font-size: 0.85rem;
+
+    font-family: 'Montserrat', sans-serif;
+
+    transition: 0.3s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 12px rgba(212,175,55,0.15);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #a99d85;
+}
+
+.form-input option {
+    background: #10291f;
+    color: white;
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+/* Submit Button */
+
+.submit-btn {
+    background: linear-gradient(
+        135deg,
+        #f5df9a,
+        #c69b37,
+        #9d741e
+    );
+
+    color: #172015;
+
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+
+    padding: 14px;
+
+    border-radius: 40px;
+    border: 1px solid #f7e5ad;
+
+    cursor: pointer;
+
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+
+    width: 100%;
+    margin-top: 7px;
+
+    box-shadow:
+        0 5px 20px rgba(212,175,55,0.2);
+
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(212,175,55,0.35);
+}
+
+.submit-btn:active {
+    transform: scale(0.97);
+}
+
+/* Success Message */
+
+#successMessage {
+    display: none;
+
+    color: #8de6ad;
+    font-size: 0.85rem;
+
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+/* Couple Names */
+
+.container-card > p[style*="Great Vibes"] {
+    text-shadow:
+        0 0 12px rgba(212,175,55,0.2);
+}
+
+/* Bottom Navigation */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background: rgba(5,20,13,0.96);
+
+    backdrop-filter: blur(15px);
+
+    border-top: 1px solid rgba(212,175,55,0.4);
+
+    display: flex;
+    justify-content: space-around;
+
+    padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+
+    z-index: 100;
+
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+
+    font-size: 0.7rem;
+
+    color: var(--text-muted);
+
+    cursor: pointer;
+    text-align: center;
+
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Responsive */
+
+@media(max-width: 400px) {
+    body {
+        padding: 20px 12px 100px;
+    }
+
+    .container-card {
+        padding: 32px 18px;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    .nav-btn {
+        font-size: 0.62rem;
+    }
+
+    .nav-icon {
+        font-size: 1.05rem;
+    }
+}
+
+/* Smooth entrance */
+
+.container-card {
+    animation: cardAppear 1s ease both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container-card">
+        <p class="subtitle-top">B L E S S I N G S</p>
+        <h1>RSVP & Wishes</h1>
+        <div class="gold-divider"></div>
+
+        <p style="font-size: 0.84rem; color: var(--text-muted); font-style: italic; margin-bottom: 10px;">
+            Please send your warm wishes or confirm your attendance to Jetha & Dhurgi.
+        </p>
+
+        <form class="rsvp-form" id="rsvpForm" onsubmit="submitWishes(event)">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" class="form-input" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Will You Attend?</label>
+                <select class="form-input" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="yes">Yes, with family & blessings</option>
+                    <option value="no">Will miss in person, sending best wishes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Congratulatory Wishes</label>
+                <textarea class="form-textarea" rows="3" placeholder="Write a heartwarming message for Jetha & Dhurgi..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">SEND WISHES & RSVP</button>
+            <div id="successMessage">✨ Thank you! Your response has been recorded.</div>
+        </form>
+
+        <div class="gold-divider" style="margin: 20px auto 10px auto;"></div>
+
+        <p style="font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: var(--gold-light);">
+            Jetha Naik & Dhurgi Bai
+        </p>
+        <p style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px;">
+            FOREVER & ALWAYS
+        </p>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-btn"><span class="nav-icon">🏠</span>Home</a>
+        <a href="page2.html" class="nav-btn"><span class="nav-icon">📖</span>Story</a>
+        <a href="page3.html" class="nav-btn"><span class="nav-icon">📅</span>Events</a>
+        <a href="page4.html" class="nav-btn"><span class="nav-icon">📷</span>Gallery</a>
+        <a href="page5.html" class="nav-btn"><span class="nav-icon">📍</span>Venue</a>
+    </nav>
+
+    <script>
+        function submitWishes(e) {
+            e.preventDefault();
+            document.getElementById('rsvpForm').reset();
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

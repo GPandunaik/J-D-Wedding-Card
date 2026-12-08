@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wedding Music</title>
+</head>
+<body>
+
+<audio id="weddingMusic"
+       src="music/sahilmadan-wedding-invitation-421393.mp3"
+       preload="auto">
+</audio>
+
+<script>
+const audio = document.getElementById("weddingMusic");
+
+window.addEventListener("message", async function(event) {
+
+    if (event.data === "PLAY_MUSIC") {
+        try {
+            await audio.play();
+            console.log("Wedding music playing");
+        } catch (error) {
+            console.error("Audio error:", error);
+        }
+    }
+
+    if (event.data === "PAUSE_MUSIC") {
+        audio.pause();
+    }
+
+});
+</script>
+
+</body>
+</html>
